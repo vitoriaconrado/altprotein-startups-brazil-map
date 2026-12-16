@@ -1,6 +1,6 @@
 # Alt Protein Startups Brazil Map
 
-A public-facing snapshot of Brazil's emerging alternative protein ecosystem.
+A map of Brazil's emerging alternative protein ecosystem.
 
 This project maps startup activity across cultivated meat, fermentation, and plant-based food innovation to make the ecosystem more visible and easier to explore.
 
@@ -9,10 +9,6 @@ This project maps startup activity across cultivated meat, fermentation, and pla
 The project is currently published here:
 
 https://vitoriaconrado.github.io/projects/startups_map.html
-
-## Why this project exists
-
-Brazil is becoming an increasingly relevant market for alternative proteins, with startups, researchers, and entrepreneurs building across food innovation, biotech, and ingredient development. This map helps surface that activity in a visual, accessible format for public discovery.
 
 ## What is included
 
@@ -59,7 +55,7 @@ The current dataset includes a curated selection of Brazilian startup locations 
 
 ## Current focus
 
-This is a lightweight foundation for a public-facing ecosystem map. It is designed to expand over time with more companies, stronger data coverage, and richer public context.
+This is a lightweight foundation for a public-facing ecosystem map. It is designed to expand over time.
 
 ## Future goals
 
@@ -67,8 +63,7 @@ Possible next steps include:
 
 - Adding more startups and updated ecosystem coverage
 - Including filters by region, state, or product category
-- Building a web interface for browsing and searching
-- Adding attribution and contribution workflows for public data updates
+- Building a web interface for browsing and searching, possibly with Streamlit
 - (making it prettier!) 
 
 ## License
