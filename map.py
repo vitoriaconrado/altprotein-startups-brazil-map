@@ -39,9 +39,20 @@ info_column, map_column = st.columns([1, 2.4], gap="large")
 
 with info_column:
     st.subheader("Explore the map")
-    selected_categories = st.multiselect(
-        "Filter by category", categories, default=categories
-    )
+    st.write("Filter by category")
+    selected_categories = []
+    for index, category in enumerate(categories):
+        color_column, checkbox_column = st.columns([0.12, 0.88])
+        with color_column:
+            st.markdown(
+                f'<div style="width: 14px; height: 14px; margin-top: 8px; '
+                f'background: {category_colors[category]}; border-radius: 50%;"></div>',
+                unsafe_allow_html=True,
+            )
+        with checkbox_column:
+            if st.checkbox(category, value=True, key=f"category_filter_{index}"):
+                selected_categories.append(category)
+
     visible_startups = [
         startup for startup in startups if startup["category"] in selected_categories
     ]
@@ -67,23 +78,41 @@ map_view = folium.Map(
     control_scale=True,
 )
 
-folium.Element(
-    """
-    <style>
-      .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
-        background-color: rgba(113, 134, 119, 0.28);
-      }
-      .marker-cluster-small div, .marker-cluster-medium div,
-      .marker-cluster-large div {
-        background-color: #718677;
-        color: #fff;
-      }
-    </style>
-    """
-).add_to(map_view.get_root().header)
+cluster_icon = """
+function (cluster) {
+    var categoryCounts = {};
+    cluster.getAllChildMarkers().forEach(function (marker) {
+        var color = marker.options.category_color;
+        categoryCounts[color] = (categoryCounts[color] || 0) + 1;
+    });
+
+    var dominantColor = "#718677";
+    var largestCount = 0;
+    Object.keys(categoryCounts).forEach(function (color) {
+        if (categoryCounts[color] > largestCount) {
+            dominantColor = color;
+            largestCount = categoryCounts[color];
+        }
+    });
+
+    return L.divIcon({
+        html: '<div style="width: 34px; height: 34px; display: flex; '
+            + 'align-items: center; justify-content: center; border-radius: 50%; '
+            + 'background: ' + dominantColor + '; color: white; '
+            + 'border: 3px solid rgba(255,255,255,.8); '
+            + 'box-shadow: 0 1px 4px rgba(0,0,0,.35); font-weight: 600;">'
+            + cluster.getChildCount() + '</div>',
+        className: "category-cluster",
+        iconSize: L.point(40, 40)
+    });
+}
+"""
 
 marker_cluster = MarkerCluster(
-    name="Startups", show_coverage_on_hover=False, spiderfy_on_max_zoom=True
+    name="Startups",
+    show_coverage_on_hover=False,
+    spiderfy_on_max_zoom=True,
+    icon_create_function=cluster_icon,
 ).add_to(map_view)
 
 for startup in visible_startups:
@@ -104,6 +133,7 @@ for startup in visible_startups:
                 f'border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.4);"></div>'
             ),
         ),
+        category_color=marker_color,
     ).add_to(marker_cluster)
 
 with map_column:
