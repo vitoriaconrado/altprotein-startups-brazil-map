@@ -49,10 +49,19 @@ map_view = folium.Map(
 )
 for startup in visible_startups:
     folium.Marker(
-        location=[startup["lat"], startup["lon"]],
-        tooltip=startup["name"],
-        popup=f"{startup['name']} — {startup['city']}<br>{startup['category']}",
-        icon=folium.Icon(color=category_colors[startup["category"]]),
-    ).add_to(map_view)
+    location=[startup["lat"], startup["lon"]],
+    tooltip=startup["name"],
+    popup=f"{startup['name']} — {startup['city']}<br>{startup['category']}",
+    icon=folium.DivIcon(
+        icon_size=(24, 32),
+        icon_anchor=(12, 32),
+        html=(
+            f'<i class="fa fa-map-marker" '
+            f'style="color: {category_colors[startup["category"]]}; '
+            f'font-size: 32px; line-height: 32px; '
+            f'text-shadow: 0 1px 2px rgba(0,0,0,0.4);"></i>'
+        ),
+    ),
+).add_to(map_view)
 
 st_folium(map_view, height=650, use_container_width=True)
