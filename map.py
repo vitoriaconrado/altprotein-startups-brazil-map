@@ -39,20 +39,21 @@ info_column, map_column = st.columns([1, 2.4], gap="large")
 
 with info_column:
     st.subheader("Explore the map")
-    st.write("Filter by category")
-    selected_categories = []
-    for index, category in enumerate(categories):
-        color_column, checkbox_column = st.columns([0.12, 0.88])
-        with color_column:
-            st.markdown(
-                f'<div style="width: 14px; height: 14px; margin-top: 8px; '
-                f'background: {category_colors[category]}; border-radius: 50%;"></div>',
-                unsafe_allow_html=True,
-            )
-        with checkbox_column:
-            if st.checkbox(category, value=True, key=f"category_filter_{index}"):
-                selected_categories.append(category)
-
+    selected_categories = st.multiselect(
+        "Filter by category", categories, default=categories
+    )
+    legend_items = "".join(
+        f'<span style="display: inline-flex; align-items: center; gap: 5px; '
+        f'font-size: 0.78rem; color: #555; white-space: nowrap;">'
+        f'<span style="width: 9px; height: 9px; border-radius: 50%; '
+        f'background: {category_colors[category]};"></span>{category}</span>'
+        for category in categories
+    )
+    st.markdown(
+        f'<div style="display: flex; flex-wrap: wrap; gap: 6px 12px; '
+        f'margin: 4px 0 12px;">{legend_items}</div>',
+        unsafe_allow_html=True,
+    )
     visible_startups = [
         startup for startup in startups if startup["category"] in selected_categories
     ]
@@ -82,11 +83,13 @@ cluster_icon = """
 function (cluster) {
     var categoryCounts = {};
     cluster.getAllChildMarkers().forEach(function (marker) {
-        var color = marker.options.category_color;
+        var iconHtml = marker.options.icon && marker.options.icon.options.html;
+        var colorMatch = iconHtml && iconHtml.match(/background:\\s*(#[0-9a-f]{6})/i);
+        var color = colorMatch ? colorMatch[1].toLowerCase() : "#718697";
         categoryCounts[color] = (categoryCounts[color] || 0) + 1;
     });
 
-    var dominantColor = "#718677";
+    var dominantColor = "#718697";
     var largestCount = 0;
     Object.keys(categoryCounts).forEach(function (color) {
         if (categoryCounts[color] > largestCount) {
@@ -133,7 +136,6 @@ for startup in visible_startups:
                 f'border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.4);"></div>'
             ),
         ),
-        category_color=marker_color,
     ).add_to(marker_cluster)
 
 with map_column:
