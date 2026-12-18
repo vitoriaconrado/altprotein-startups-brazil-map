@@ -63,7 +63,7 @@ with info_column:
 map_view = folium.Map(
     location=[-14.2350, -51.9253],
     zoom_start=4,
-    tiles="CartoDB positron",
+    tiles="OpenStreetMap",
     control_scale=True,
 )
 
