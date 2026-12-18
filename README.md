@@ -11,14 +11,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy with Streamlit Community Cloud
-
-1. Select this repository in Streamlit Community Cloud.
-2. Set **Main file path** to `app.py` (relative to the repository root).
-3. Deploy. Streamlit installs the packages listed in `requirements.txt`.
-
-The app includes category filters and interactive Folium map markers. The startup locations and category labels are a curated prototype dataset.
-
 ## Original static map
 
 The earlier HTML version is published at https://vitoriaconrado.github.io/projects/startups_map.html.
