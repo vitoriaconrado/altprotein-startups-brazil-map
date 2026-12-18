@@ -84,7 +84,7 @@ function (cluster) {
     var categoryCounts = {};
     cluster.getAllChildMarkers().forEach(function (marker) {
         var iconHtml = marker.options.icon && marker.options.icon.options.html;
-        var colorMatch = iconHtml && iconHtml.match(/background:\\s*(#[0-9a-f]{6})/i);
+        var colorMatch = iconHtml && iconHtml.match(/background: (#[0-9a-f]{6})/i);
         var color = colorMatch ? colorMatch[1].toLowerCase() : "#718697";
         categoryCounts[color] = (categoryCounts[color] || 0) + 1;
     });
